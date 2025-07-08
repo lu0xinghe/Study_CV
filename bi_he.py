@@ -64,7 +64,7 @@ while cap.isOpened():
             contour_tracker[feature] += 1  # 增加出现次数
 
             # 仅当闭合次数 > 3 时绘制
-            if contour_tracker[feature] > 3:
+            if contour_tracker[feature] > 3:#可以换成面积法
                 cv2.drawContours(closed_edges, [cnt], -1, 255, thickness=1)
     for key in list(contour_tracker.keys()):
         if key not in current_contour_features:
